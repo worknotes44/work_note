@@ -1,25 +1,29 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🟢Tareq🟢</title>
-  
-  <!-- تحسينات السرعة - DNS Prefetch & Preconnect -->
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+
   <link rel="dns-prefetch" href="https://docs.google.com">
   <link rel="preconnect" href="https://docs.google.com" crossorigin>
-  
+
+  <link rel="dns-prefetch" href="https://writer.zoho.eu">
+  <link rel="preconnect" href="https://writer.zoho.eu" crossorigin>
+
   <meta name="description" content="🟢Tareq🟢">
-  <link rel="manifest" href="./manifest.json">
-  
   <meta name="theme-color" content="#4CAF50">
+
+  <link rel="manifest" href="./manifest.json">
+
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="🟢Tareq🟢">
-  
+
   <link rel="apple-touch-icon" href="https://em-content.zobj.net/source/apple/391/memo_1f4dd.png">
-  
+
   <style>
     * {
       margin: 0;
@@ -29,45 +33,51 @@
 
     body {
       height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
+      font-family: Arial, sans-serif;
     }
 
     .tab-container {
       display: flex;
       background-color: #e5e6eb;
-      padding: 0;
       position: fixed;
       bottom: 0;
       left: 0;
       width: 100%;
-      justify-content: flex-start;
-      z-index: 1;
+      overflow-x: auto;
+      z-index: 10;
     }
 
     .tab {
-      padding: 2px 6px 2px 6px;
+      padding: 8px 12px;
       margin-right: 6px;
       cursor: pointer;
+      border: none;
       border-radius: 4px;
       background-color: #ccc;
-      transition: background-color 0.3s;
+      white-space: nowrap;
+      font-size: 13px;
     }
 
     .tab:hover {
       background-color: #bbb;
     }
 
-    .tab-content {
-      display: none;
-      width: 100%;
-      height: 100%;
-      padding-bottom: 5px;
-    }
-
     .active-tab {
       background-color: #4CAF50;
       color: white;
+    }
+
+    .tab-content {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 45px;
+      width: 100%;
     }
 
     iframe {
@@ -76,12 +86,17 @@
       border: none;
     }
 
-    .tab-content {
+    .open-external {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 40px;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      padding: 8px 12px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 13px;
     }
 
     .install-btn {
@@ -91,6 +106,7 @@
       padding: 10px;
       background: #4CAF50;
       color: white;
+      border: none;
       border-radius: 5px;
       z-index: 1000;
       cursor: pointer;
@@ -98,105 +114,217 @@
     }
   </style>
 </head>
+
 <body>
 
-<div id="installBtn" class="install-btn">تثبيت التطبيق</div>
+<button id="installBtn" class="install-btn" type="button">
+  تثبيت التطبيق
+</button>
 
 <div class="tab-container">
-  <div class="tab" onclick="openTab('aaa')">&nbsp;--------------SHIPMENTS 📦-------------- &nbsp;</div>
-  <div class="tab" onclick="openTab('bbb')">&nbsp;--------------DATABASES 💾-------------- &nbsp;</div>
-  <div class="tab" onclick="openTab('ccc')">&nbsp;--------------مــــــواقــــع 🌐---------------- &nbsp;</div>
-  <div class="tab" onclick="openTab('ddd')">&nbsp;--------------الــــــمـــــهـــــام 🎯-------------- &nbsp;</div>
-  <div class="tab" onclick="openTab('eee')"> &nbsp;------------- ايــــــمـــــيـــلات 📧------------- &nbsp;</div>
-  <div class="tab" onclick="openTab('fff')"> &nbsp;------------- كـــشـــكـــول 📔--------------- &nbsp;</div>
+
+  <button class="tab" type="button" data-tab="aaa">
+    SHIPMENTS 📦
+  </button>
+
+  <button class="tab" type="button" data-tab="bbb">
+    DATABASES 💾
+  </button>
+
+  <button class="tab" type="button" data-tab="ccc">
+    مــــــواقــــع 🌐
+  </button>
+
+  <button class="tab" type="button" data-tab="ddd">
+    الــــــمـــــهـــــام 🎯
+  </button>
+
+  <button class="tab" type="button" data-tab="eee">
+    ايــــــمـــــيـــلات 📧
+  </button>
+
+  <button class="tab" type="button" data-tab="fff">
+    كـــشـــكـــول 📔
+  </button>
+
 </div>
 
+<!-- SHIPMENTS -->
 <div id="aaa" class="tab-content">
-  <iframe src="https://workdrive.zohopublic.eu/file/hgjua289dd99495d34bb2af97ee530b9e9846?user_id=2d157ceaef16ae4da40d06820ceb611e7a363c6c63fd1871daa2e8c1368186bb"></iframe>
+
+  <a
+    class="open-external"
+    href="https://workdrive.zohopublic.eu/file/hgjua289dd99495d34bb2af97ee530b9e9846?user_id=2d157ceaef16ae4da40d06820ceb611e7a363c6c63fd1871daa2e8c1368186bb"
+    target="_blank"
+    rel="noopener noreferrer">
+    فتح في Zoho ↗
+  </a>
+
+  <iframe
+    title="SHIPMENTS"
+    src="https://workdrive.zohopublic.eu/file/hgjua289dd99495d34bb2af97ee530b9e9846?user_id=2d157ceaef16ae4da40d06820ceb611e7a363c6c63fd1871daa2e8c1368186bb">
+  </iframe>
+
 </div>
 
+<!-- DATABASES -->
 <div id="bbb" class="tab-content">
-  <iframe src="https://sheet.zoho.eu/sheet/open/hgjuaf16da247b9954cd6b2cf84f8959f029e?sheetid=1&range=A1"></iframe>
+
+  <a
+    class="open-external"
+    href="https://sheet.zoho.eu/sheet/open/hgjuaf16da247b9954cd6b2cf84f8959f029e?sheetid=1&range=A1"
+    target="_blank"
+    rel="noopener noreferrer">
+    فتح في Zoho ↗
+  </a>
+
+  <iframe
+    title="DATABASES"
+    src="https://sheet.zoho.eu/sheet/open/hgjuaf16da247b9954cd6b2cf84f8959f029e?sheetid=1&amp;range=A1">
+  </iframe>
+
 </div>
 
+<!-- مواقع -->
 <div id="ccc" class="tab-content">
-  <iframe src="https://docs.google.com/document/d/18TG38D_dkdHiUUAGhXGPmWIsRdChaVcYFaF5pW1RTko/edit?tab=t.0"></iframe>
+
+  <iframe
+    title="مواقع"
+    src="https://docs.google.com/document/d/18TG38D_dkdHiUUAGhXGPmWIsRdChaVcYFaF5pW1RTko/edit?tab=t.0">
+  </iframe>
+
 </div>
 
+<!-- المهام -->
 <div id="ddd" class="tab-content">
-  <iframe src="https://docs.google.com/document/d/1mTGHRFGnzwvPhWg8I7IkTuK11y9bnuOHeg5cyLxLyZc/edit?tab=t.0"></iframe>
+
+  <iframe
+    title="المهام"
+    src="https://docs.google.com/document/d/1mTGHRFGnzwvPhWg8I7IkTuK11y9bnuOHeg5cyLxLyZc/edit?tab=t.0">
+  </iframe>
+
 </div>
 
+<!-- إيميلات -->
 <div id="eee" class="tab-content">
-  <iframe src="https://docs.google.com/document/d/1ADsZ35mTmdeSCWMeMIgXFeDmcTLQv3h6G6xEgP6Joug/edit?tab=t.0"></iframe>
+
+  <iframe
+    title="إيميلات"
+    src="https://docs.google.com/document/d/1ADsZ35mTmdeSCWMeMIgXFeDmcTLQv3h6G6xEgP6Joug/edit?tab=t.0">
+  </iframe>
+
 </div>
 
+<!-- كشكول -->
 <div id="fff" class="tab-content">
-  <iframe src="https://docs.google.com/document/d/16wJkQRHF3j7EEaHEaLc2gdqKx_YQGLR7mIWz49VIAxM/edit?tab=t.0"></iframe>
+
+  <iframe
+    title="كشكول"
+    src="https://docs.google.com/document/d/16wJkQRHF3j7EEaHEaLc2gdqKx_YQGLR7mIWz49VIAxM/edit?tab=t.0">
+  </iframe>
+
 </div>
 
 <script>
+
+  const validTabs = [
+    'aaa',
+    'bbb',
+    'ccc',
+    'ddd',
+    'eee',
+    'fff'
+  ];
+
   function openTab(tabName) {
-    var contents = document.querySelectorAll('.tab-content');
-    contents.forEach(function(content) {
+
+    if (!validTabs.includes(tabName)) {
+      tabName = 'aaa';
+    }
+
+    document.querySelectorAll('.tab-content').forEach(content => {
       content.style.display = 'none';
     });
 
-    var tabs = document.querySelectorAll('.tab');
-    tabs.forEach(function(tab) {
+    document.querySelectorAll('.tab').forEach(tab => {
       tab.classList.remove('active-tab');
     });
 
     document.getElementById(tabName).style.display = 'block';
-    
-    var activeTab = document.querySelector(`[onclick="openTab('${tabName}')"]`);
-    activeTab.classList.add('active-tab');
-    
+
+    const activeTab = document.querySelector(
+      '[data-tab="' + tabName + '"]'
+    );
+
+    if (activeTab) {
+      activeTab.classList.add('active-tab');
+    }
+
     localStorage.setItem('activeTab', tabName);
   }
 
+  document.querySelectorAll('.tab').forEach(tab => {
+
+    tab.addEventListener('click', function() {
+      openTab(this.dataset.tab);
+    });
+
+  });
+
   document.addEventListener('DOMContentLoaded', function() {
-    var savedTab = localStorage.getItem('activeTab');
-    if (savedTab) {
-      openTab(savedTab);
-    } else {
-      openTab('google');
-    }
+
+    const savedTab = localStorage.getItem('activeTab');
+
+    openTab(
+      validTabs.includes(savedTab) ? savedTab : 'aaa'
+    );
+
   });
 
-  let deferredPrompt;
+  let deferredPrompt = null;
+
   const installBtn = document.getElementById('installBtn');
-  
-  window.addEventListener('beforeinstallprompt', (e) => {
+
+  window.addEventListener('beforeinstallprompt', function(e) {
+
     e.preventDefault();
+
     deferredPrompt = e;
+
     installBtn.style.display = 'block';
-    
-    setTimeout(() => {
-      installBtn.style.display = 'none';
-    }, 10000);
+
   });
 
-  installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const choiceResult = await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBtn.style.display = 'none';
-    }
+  installBtn.addEventListener('click', async function() {
+
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+
+    await deferredPrompt.userChoice;
+
+    deferredPrompt = null;
+
+    installBtn.style.display = 'none';
+
   });
 
   if ('serviceWorker' in navigator) {
+
     window.addEventListener('load', function() {
+
       navigator.serviceWorker.register('./service-worker.js')
-        .then(function(registration) {
-          console.log('✅ Service Worker مسجل بنجاح');
+        .then(function() {
+          console.log('Service Worker registered');
         })
         .catch(function(error) {
-          console.log('❌ فشل تسجيل Service Worker:', error);
+          console.error('Service Worker error:', error);
         });
+
     });
+
   }
+
 </script>
 
 </body>
