@@ -1,61 +1,112 @@
-const CACHE_NAME = 'tareq-cache-v1';
+const CACHE_NAME = 'tareq-cache-v2';
+
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json'
 ];
 
-// تثبيت Service Worker
+// INSTALL
 self.addEventListener('install', event => {
+
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(urlsToCache))
   );
+
   self.skipWaiting();
+
 });
 
-// تفعيل Service Worker
+// ACTIVATE
 self.addEventListener('activate', event => {
+
   event.waitUntil(
+
     caches.keys().then(cacheNames => {
+
       return Promise.all(
+
         cacheNames.map(cacheName => {
+
           if (cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
+
         })
+
       );
+
     }).then(() => self.clients.claim())
+
   );
+
 });
 
-// استراتيجية Network First لـ Google Docs
+// FETCH
 self.addEventListener('fetch', event => {
-  // تجاهل طلبات Google Docs - دعها تعمل مباشرة
-  if (event.request.url.includes('docs.google.com')) {
+
+  const request = event.request;
+
+  // لا نتدخل في الطلبات الخارجية
+  // Google Docs / Zoho Writer / Zoho Sheet
+
+  if (
+    request.url.includes('docs.google.com') ||
+    request.url.includes('zoho.eu') ||
+    request.url.includes('zohopublic.eu')
+  ) {
     return;
   }
 
-  // للملفات المحلية: Cache First
+  // نعالج فقط ملفات المشروع المحلية
+
+  const requestURL = new URL(request.url);
+
+  if (
+    requestURL.origin !== self.location.origin ||
+    request.method !== 'GET'
+  ) {
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        if (response) {
-          return response;
+
+    caches.match(request).then(cachedResponse => {
+
+      const networkResponse = fetch(request).then(response => {
+
+        if (response && response.ok) {
+
+          const responseCopy = response.clone();
+
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(request, responseCopy);
+          });
+
         }
-        return fetch(event.request).then(response => {
-          // تخزين فقط الاستجابات الناجحة
-          if (response && response.status === 200) {
-            const responseToCache = response.clone();
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put(event.request, responseToCache));
-          }
-          return response;
-        });
-      })
-      .catch(() => {
-        // في حالة عدم الاتصال - إرجاع الصفحة الرئيسية
-        return caches.match('./index.html');
-      })
+
+        return response;
+
+      });
+
+      // نحاول الشبكة أولاً للحصول على التحديثات
+      return networkResponse.catch(() => {
+
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+
+        if (request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+
+        return Response.error();
+
+      });
+
+    })
+
   );
+
 });
